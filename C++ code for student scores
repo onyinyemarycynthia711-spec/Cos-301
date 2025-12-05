@@ -1,0 +1,132 @@
+#include <iostream>
+#include <iomanip>  // for setprecision
+using namespace std;
+
+int main() {
+    const int MAX = 10;
+    double scores[MAX];
+    int size = 10;  // current number of elements
+
+    // Task 1: Input 10 student scores, traverse and compute average
+    cout << "Enter 10 student scores:" << endl;
+    for (int i = 0; i < MAX; i++) {
+        cout << "Score " << (i+1) << ": ";
+        cin >> scores[i];
+    }
+
+    // Traverse the array (print all scores)
+    cout << "\nAll scores:" << endl;
+    for (int i = 0; i < size; i++) {
+        cout << "Score " << (i+1) << ": " << scores[i] << endl;
+    }
+
+    // Compute average
+    double total = 0;
+    for (int i = 0; i < size; i++) {
+        total += scores[i];
+    }
+    double average = total / size;
+    cout << fixed << setprecision(2);
+    cout << "\nAverage score: " << average << endl;
+
+    // Task 2: Insert a new score in the 5th position (index 4)
+    double newScore;
+    cout << "\nEnter a new score to insert at the 5th position: ";
+    cin >> newScore;
+
+    // Shift elements from position 4 to the right to make space
+    for (int i = size; i > 4; i--) {
+        scores[i] = scores[i-1];
+    }
+    scores[4] = newScore;
+    size++;  // now we have 11 elements
+
+    cout << "\nAfter inserting the new score at 5th position:" << endl;
+    for (int i = 0; i < size; i++) {
+        cout << "Score " << (i+1) << ": " << scores[i] << endl;
+    }
+
+    // Task 3: Delete the lowest score
+    // Find the lowest score and its index
+    double lowest = scores[0];
+    int lowIndex = 0;
+    for (int i = 1; i < size; i++) {
+        if (scores[i] < lowest) {
+            lowest = scores[i];
+            lowIndex = i;
+        }
+    }
+
+    // Shift elements left to remove the lowest score
+    for (int i = lowIndex; i < size-1; i++) {
+        scores[i] = scores[i+1];
+    }
+    size--;  // now one less element
+
+    cout << "\nLowest score (" << lowest << ") has been deleted." << endl;
+    cout << "Updated list of scores:" << endl;
+    for (int i = 0; i < size; i++) {
+        cout << "Score " << (i+1) << ": " << scores[i] << endl;
+    }
+
+    // Task 4: Implement Linear and Binary Search
+    // For Binary Search we need the array to be sorted
+    // Simple bubble sort
+    for (int i = 0; i < size-1; i++) {
+        for (int j = 0; j < size-i-1; j++) {
+            if (scores[j] > scores[j+1]) {
+                double temp = scores[j];
+                scores[j] = scores[j+1];
+                scores[j+1] = temp;
+            }
+        }
+    }
+
+    cout << "\nList after sorting (for Binary Search):" << endl;
+    for (int i = 0; i < size; i++) {
+        cout << "Score " << (i+1) << ": " << scores[i] << endl;
+    }
+
+    double searchScore;
+    cout << "\nEnter the score you want to search for: ";
+    cin >> searchScore;
+
+    // Linear Search
+    bool foundLinear = false;
+    int posLinear = -1;
+    for (int i = 0; i < size; i++) {
+        if (scores[i] == searchScore) {
+            foundLinear = true;
+            posLinear = i;
+            break;
+        }
+    }
+    if (foundLinear) {
+        cout << "Linear Search: Score " << searchScore << " found at position " << (posLinear+1) << endl;
+    } else {
+        cout << "Linear Search: Score " << searchScore << " not found" << endl;
+    }
+
+    // Binary Search
+    int low = 0, high = size - 1;
+    int posBinary = -1;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        if (scores[mid] == searchScore) {
+            posBinary = mid;
+            break;
+        } else if (scores[mid] < searchScore) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+
+    if (posBinary != -1) {
+        cout << "Binary Search: Score " << searchScore << " found at position " << (posBinary+1) << endl;
+    } else {
+        cout << "Binary Search: Score " << searchScore << " not found" << endl;
+    }
+
+    return 0;
+}
